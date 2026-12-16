@@ -10,7 +10,7 @@ export default class HomePage{
     constructor(page: Page){
         this._page = page;
         this.clickAutomationExerciseLogo = page.getByAltText("Website for automation practice");
-        this.SignUpLink = page.locator("//a[@href='/login']");
+        this.SignUpLink = page.getByRole('link', {name: ' Signup / Login'});
         this.ProductsLink = page.getByRole('link', {name: ' Products'});
        
     }
