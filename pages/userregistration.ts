@@ -81,6 +81,7 @@ export default class UserLogin{
     }
 
     async createUserInformation(password: string, firstname: string, lastname: string, company: string, address1: string, address2: string, state: string, city: string, zipcode: string, mobile: string){
+        await this.titleRadioButton.waitFor({state: 'visible', timeout: 10000});
         await this.titleRadioButton.click();
         // await expect(this.usernameTextbox).toHaveText("Sarah");
         // await this.emailTextbox.inputValue();
