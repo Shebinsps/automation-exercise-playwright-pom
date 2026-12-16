@@ -10,7 +10,7 @@ export default class HomePage{
     constructor(page: Page){
         this._page = page;
         this.clickAutomationExerciseLogo = page.getByAltText("Website for automation practice");
-        this.SignUpLink = page.getByRole('link', {name:  'Signup / Login'});
+        this.SignUpLink = page.getByRole('link', {name: ' Signup / Login'});
         this.ProductsLink = page.getByRole('link', {name: ' Products'});
        
     }
@@ -23,7 +23,6 @@ export default class HomePage{
     }
     async clickSignUpLink(){
         await this.SignUpLink.click();
-        await this._page.goBack();
     }
     async verifyProductLink(){
         await expect(this.ProductsLink).toBeVisible();
