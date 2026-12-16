@@ -23,7 +23,6 @@ export default class HomePage{
     }
     async clickSignUpLink(){
         await this.SignUpLink.click();
-        await this._page.goBack();
     }
     async verifyProductLink(){
         await expect(this.ProductsLink).toBeVisible();
