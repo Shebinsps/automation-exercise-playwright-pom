@@ -1,4 +1,5 @@
 import { Locator, Page, expect } from "@playwright/test";
+import { log } from "node:console";
 import { TIMEOUT } from "node:dns";
 
 export default class UserLogin{
@@ -78,10 +79,12 @@ export default class UserLogin{
     async clickSignup() {
         await expect (this.signupButton).toBeEnabled();
         await this.signupButton.click();
+        await expect (this._page).toHaveURL("https://automationexercise.com/signup");
     }
 
     async createUserInformation(password: string, firstname: string, lastname: string, company: string, address1: string, address2: string, state: string, city: string, zipcode: string, mobile: string){
-        await expect (this._page).toHaveURL("https://automationexercise.com/signup");
+
+        console.log(this._page.url);
         await this.titleRadioButton.waitFor({state: 'visible', timeout: 10000});
         await this.titleRadioButton.click();
         // await expect(this.usernameTextbox).toHaveText("Sarah");
