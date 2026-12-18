@@ -14,7 +14,6 @@ export default class HomePage{
         this.ProductsLink = page.getByRole('link', {name: ' Products'});
        
     }
-
     async verifyApplicationURL(){
         await expect(this._page).toHaveURL("https://automationexercise.com/");
     }
