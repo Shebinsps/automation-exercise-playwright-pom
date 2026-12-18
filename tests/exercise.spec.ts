@@ -4,11 +4,13 @@ import UserLogin from "../pages/userregistration"
 import UserCredentials from "../testdata/usercredentials.json"
 import Logout from "../pages/logout";
 import Login from "../pages/login";
+import ProductSearch from "../pages/product-search";
 
 let homePage: HomePage;
 let userLogin: UserLogin;
 let logout: Logout;
 let login: Login;
+let productSearch: ProductSearch;
 
 test.describe('Automation Exercise', ()=>{
     
@@ -18,6 +20,7 @@ test.beforeEach(async({page})=>{
     userLogin = new UserLogin(page);
     logout = new Logout(page);
     login = new Login(page);
+    productSearch = new ProductSearch(page);
     
     await page.goto('/');    
 })
@@ -50,6 +53,11 @@ test("AE-003: Login", async({page}, testInfo)=>{
     await page.screenshot({path: testInfo.outputPath ('LoginPage.png'), fullPage: true});
 
     await logout.logoutFunctionality();
+})
+
+test("AE-004: Product Search", async({page}, testInfo)=>{
+    await productSearch.searchProductFunctionality();
+    await page.screenshot({path: testInfo.outputPath("Blue Top.jpeg")});
 })
 
 })
