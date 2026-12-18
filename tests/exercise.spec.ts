@@ -45,10 +45,10 @@ test("AE-002: User Registration", async({page}, testInfo)=>{
     await logout.logoutFunctionality();
 })
 
-test.only("AE-003: Login", async({page}, testInfo)=>{
+test("AE-003: Login", async({page}, testInfo)=>{
     await login.loginFunctionality(UserCredentials[0].email, UserCredentials[0].password);
     await page.screenshot({path: testInfo.outputPath ('LoginPage.png'), fullPage: true});
-    
+
     await logout.logoutFunctionality();
 })
 
