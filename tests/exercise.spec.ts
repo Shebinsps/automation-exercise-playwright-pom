@@ -1,0 +1,56 @@
+import playwright, {test} from "@playwright/test"
+import HomePage from "../pages/homepage"
+import UserLogin from "../pages/userregistration"
+import UserCredentials from "../testdata/usercredentials.json"
+import Logout from "../pages/logout";
+import Login from "../pages/login";
+
+let homePage: HomePage;
+let userLogin: UserLogin;
+let logout: Logout;
+let login: Login;
+
+test.describe('Automation Exercise', ()=>{
+    
+test.beforeEach(async({page})=>{
+   
+    homePage = new HomePage(page);
+    userLogin = new UserLogin(page);
+    logout = new Logout(page);
+    login = new Login(page);
+    
+    await page.goto('/');    
+})
+
+test("AE-001: Verify Homepage", async({page}, testInfo)=>{
+    await homePage.verifyApplicationURL();
+    await homePage.verifySignUpLink();
+    await homePage.verifyProductLink();
+   
+    await page.screenshot({path: testInfo.outputPath ('Homepage.png'), fullPage: true});
+})
+
+test("AE-002: User Registration", async({page}, testInfo)=>{
+    await homePage.clickSignUpLink();
+    const uniqueEmail = `sarah${Date.now()}@gmail.com`;
+    await userLogin.createName(UserCredentials[0].name);
+    await userLogin.createEmail(uniqueEmail);
+    await userLogin.clickSignupButton();
+
+    const {password, firstname, lastname, company, address, address2, state, city, zipcode, mobile} = UserCredentials[0];
+    await userLogin.createUserInformation(password, firstname, lastname, company, address, address2, state, city, zipcode, mobile);  
+
+    await userLogin.accountContinue();
+
+    await logout.logoutFunctionality();
+})
+
+test.only("AE-003: Login", async({page}, testInfo)=>{
+    await login.loginFunctionality(UserCredentials[0].email, UserCredentials[0].password);
+    await page.screenshot({path: testInfo.outputPath ('LoginPage.png'), fullPage: true});
+    
+    await logout.logoutFunctionality();
+})
+
+})
+

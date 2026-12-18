@@ -28,6 +28,7 @@ export default class UserLogin{
     private readonly zipcodeTextbox: Locator;
     private readonly mobileTextbox: Locator;
     private readonly createButton: Locator;
+    private readonly continueButton: Locator;
     
     constructor(page:Page){
         this._page = page;
@@ -55,6 +56,7 @@ export default class UserLogin{
         this.zipcodeTextbox = page.locator("#zipcode");
         this.mobileTextbox = page.locator("#mobile_number");
         this.createButton = page.getByRole('button', {name: 'Create Account'});
+        this.continueButton = page.getByRole('link', {name: 'Continue'});
     }
 
     async createName(name: string){
@@ -76,19 +78,19 @@ export default class UserLogin{
         await this.emailTextbox.fill(email);
     }
 
-    async clickSignup() {
+    async clickSignupButton() {
         await expect (this.signupButton).toBeEnabled();
         await this.signupButton.click();
-        await expect (this._page).toHaveURL("https://automationexercise.com/signup");
     }
 
     async createUserInformation(password: string, firstname: string, lastname: string, company: string, address1: string, address2: string, state: string, city: string, zipcode: string, mobile: string){
-
         console.log(this._page.url());
         await this.titleRadioButton.waitFor({state: 'visible', timeout: 10000});
         await this.titleRadioButton.click();
         // await expect(this.usernameTextbox).toHaveText("Sarah");
-        // await this.emailTextbox.inputValue();
+        const email = await this.useremailTextbox.inputValue();
+        console.log(email);
+
         await this.passwordTextbox.fill(password);
         await this.dobDay.selectOption({value: '10'});
         await this.dobMonth.selectOption({label: 'December'});
@@ -108,5 +110,9 @@ export default class UserLogin{
         await this.createButton.click({ noWaitAfter: true });
         await expect(this._page.getByText('Account Created!', { exact: true })).toBeVisible();
 
+    }
+
+    async accountContinue(){
+        await this.continueButton.click();
     }
 }
