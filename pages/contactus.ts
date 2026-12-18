@@ -1,4 +1,5 @@
 import { Locator, Page } from "@playwright/test";
+import path from 'path'
 
 export default class ContactUs{
     private readonly contactUslink: Locator;
@@ -24,7 +25,8 @@ export default class ContactUs{
         await this.emailTextbox.fill(email);
         await this.subjectTextarea.fill(subject);
         await this.messageTextarea.fill(message)
-        await this.uploadFiles.setInputFiles("C:/Users/shebin.selson/Downloads/Civil Notice Standard (2).pdf/");
+        const filepath = path.resolve(process.cwd(), 'testdata', 'Civil Notice Standard.pdf');
+        await this.uploadFiles.setInputFiles(filepath);
         await this.submitButton.click();
 
     }
