@@ -6,6 +6,7 @@ import Logout from "../pages/logout";
 import Login from "../pages/login";
 import ProductSearch from "../pages/product-search";
 import AddProductOne from "../pages/addproduct";
+import VerifyProducts from "../pages/verifyproducts";
 
 let homePage: HomePage;
 let userLogin: UserLogin;
@@ -13,6 +14,7 @@ let logout: Logout;
 let login: Login;
 let productSearch: ProductSearch;
 let addProductOne: AddProductOne;
+let verifyProducts: VerifyProducts;
 
 test.describe('Automation Exercise', ()=>{
     
@@ -24,6 +26,7 @@ test.beforeEach(async({page})=>{
     login = new Login(page);
     productSearch = new ProductSearch(page);
     addProductOne = new AddProductOne(page);
+    verifyProducts = new VerifyProducts(page);
     
     await page.goto('/');    
 })
@@ -72,6 +75,17 @@ test("AE-006: Add Product to Cart", async({page})=>{
     await addProductOne.clickCart();
 })
 
+test("AE-007: Verify Product in Cart", async({page})=>{
+    await addProductOne.clickProducts();
+    await addProductOne.clickProductCategoryMen();
+    await addProductOne.clickProductSubCategoryTshirts();
+    await verifyProducts.viewProductFunctionality();
+    await verifyProducts.selectQuantity("7");
+    await verifyProducts.addToCartFunctionality();
+    await addProductOne.clickContinueShoppingAndCart();
+    await addProductOne.clickCart();
+    await verifyProducts.cartVerification("7");
 
+})
 
 })
