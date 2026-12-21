@@ -25,6 +25,7 @@ export default class ContactUs{
         await this.emailTextbox.fill(email);
         await this.subjectTextarea.fill(subject);
         await this.messageTextarea.fill(message)
+        
         const filepath = path.resolve(process.cwd(), 'testdata', 'Civil Notice Standard.pdf');
         await this.uploadFiles.setInputFiles(filepath);
         await this.submitButton.click();
