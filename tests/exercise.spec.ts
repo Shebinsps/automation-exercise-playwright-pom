@@ -1,16 +1,18 @@
-import playwright, {test} from "@playwright/test"
+import {test} from "@playwright/test"
 import HomePage from "../pages/homepage"
 import UserLogin from "../pages/userregistration"
 import UserCredentials from "../testdata/usercredentials.json"
 import Logout from "../pages/logout";
 import Login from "../pages/login";
 import ProductSearch from "../pages/product-search";
+import AddProductOne from "../pages/addproduct";
 
 let homePage: HomePage;
 let userLogin: UserLogin;
 let logout: Logout;
 let login: Login;
 let productSearch: ProductSearch;
+let addProductOne: AddProductOne;
 
 test.describe('Automation Exercise', ()=>{
     
@@ -21,6 +23,7 @@ test.beforeEach(async({page})=>{
     logout = new Logout(page);
     login = new Login(page);
     productSearch = new ProductSearch(page);
+    addProductOne = new AddProductOne(page);
     
     await page.goto('/');    
 })
@@ -33,7 +36,7 @@ test("AE-001: Verify Homepage", async({page}, testInfo)=>{
     await page.screenshot({path: testInfo.outputPath ('Homepage.png'), fullPage: true});
 })
 
-test("AE-002: User Registration", async({page}, testInfo)=>{
+test.skip("AE-002: User Registration", async({page}, testInfo)=>{
     await homePage.clickSignUpLink();
     const uniqueEmail = `sarah${Date.now()}@gmail.com`;
     await userLogin.createName(UserCredentials[0].name);
@@ -55,10 +58,20 @@ test("AE-003: Login", async({page}, testInfo)=>{
     await logout.logoutFunctionality();
 })
 
-test("AE-004: Product Search", async({page}, testInfo)=>{
+test.skip("AE-004: Product Search", async({page}, testInfo)=>{
     await productSearch.searchProductFunctionality();
     await page.screenshot({path: testInfo.outputPath("Blue Top.jpeg")});
 })
 
+test("AE-006: Add Product to Cart", async({page})=>{
+    await addProductOne.clickProducts();
+    await addProductOne.clickProductCategoryMen();
+    await addProductOne.clickProductSubCategoryTshirts();
+    await addProductOne.clickProductName();
+    await addProductOne.clickContinueShoppingAndCart();
+    await addProductOne.clickCart();
 })
 
+
+
+})

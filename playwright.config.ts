@@ -34,7 +34,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     testIdAttribute: 'data-test',
-    launchOptions: {slowMo: 1000}
+    launchOptions: {slowMo: process.env.CI ? 0 : 1000}
   },
 
   /* Configure projects for major browsers */
