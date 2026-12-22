@@ -8,6 +8,7 @@ import ProductSearch from "../pages/product-search";
 import AddProductOne from "../pages/addproduct";
 import VerifyProducts from "../pages/verifyproducts";
 import RemoveProduct from "../pages/removeproduct";
+import CheckoutPage from "../pages/checkout";
 
 let homePage: HomePage;
 let userLogin: UserLogin;
@@ -17,6 +18,7 @@ let productSearch: ProductSearch;
 let addProductOne: AddProductOne;
 let verifyProducts: VerifyProducts;
 let removeProduct: RemoveProduct;
+let checkoutPage: CheckoutPage;
 
 test.describe('Automation Exercise', ()=>{
     
@@ -30,6 +32,7 @@ test.beforeEach(async({page})=>{
     addProductOne = new AddProductOne(page);
     verifyProducts = new VerifyProducts(page);
     removeProduct = new RemoveProduct(page);
+    checkoutPage = new CheckoutPage(page);
     
     await page.goto('/');    
 })
@@ -93,6 +96,25 @@ test("AE-007: Verify Product in Cart", async({page}, testInfo)=>{
     await removeProduct.cartEmptyVerification();
     await page.screenshot({path: testInfo.outputPath("CartEmpty.png"), fullPage: true});
 
+})
+
+test("AE-008: Checkout", async({page}, testInfo)=>{ 
+    await login.loginFunctionality(UserCredentials[0].email, UserCredentials[0].password);
+    await addProductOne.clickCart();
+    await removeProduct.clearCartIfNotEmpty();
+    await addProductOne.clickProducts();
+    await addProductOne.clickProductCategoryMen();
+    await addProductOne.clickProductSubCategoryTshirts();
+    await verifyProducts.viewProductFunctionality();
+    await verifyProducts.selectQuantity("7");
+    await verifyProducts.addToCartFunctionality();
+    await addProductOne.clickContinueShoppingAndCart();
+    await addProductOne.clickCart();
+    await checkoutPage.proceedToCheckoutFunctionality();
+    await checkoutPage.checkoutDeliveryVerification();
+    await checkoutPage.checkoutBillingVerification();
+    await checkoutPage.checkoutProductVerification("7");
+    await page.screenshot({path: testInfo.outputPath("Checkout.png"), fullPage: true});
 })
 
 })
