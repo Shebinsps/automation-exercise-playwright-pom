@@ -9,6 +9,8 @@ import AddProductOne from "../pages/addproduct";
 import VerifyProducts from "../pages/verifyproducts";
 import RemoveProduct from "../pages/removeproduct";
 import CheckoutPage from "../pages/checkout";
+import PaymentDetails from "../testdata/paymentdetails.json"
+import PlaceOrderPage from "../pages/placeorder";
 
 let homePage: HomePage;
 let userLogin: UserLogin;
@@ -19,6 +21,7 @@ let addProductOne: AddProductOne;
 let verifyProducts: VerifyProducts;
 let removeProduct: RemoveProduct;
 let checkoutPage: CheckoutPage;
+let placeOrderPage: PlaceOrderPage;
 
 test.describe('Automation Exercise', ()=>{
     
@@ -33,7 +36,8 @@ test.beforeEach(async({page})=>{
     verifyProducts = new VerifyProducts(page);
     removeProduct = new RemoveProduct(page);
     checkoutPage = new CheckoutPage(page);
-    
+    placeOrderPage = new PlaceOrderPage(page);
+
     await page.goto('/');    
 })
 
@@ -115,6 +119,16 @@ test("AE-008: Checkout", async({page}, testInfo)=>{
     await checkoutPage.checkoutBillingVerification();
     await checkoutPage.checkoutProductVerification("7");
     await page.screenshot({path: testInfo.outputPath("Checkout.png"), fullPage: true});
+
+    await placeOrderPage.enterMessage("Please deliver the product between 9 AM to 5 PM.");
+    await placeOrderPage.clickPlaceOrderButton();
+    await placeOrderPage.enterPaymentDetails(PaymentDetails.name, PaymentDetails.cardNumber, PaymentDetails.cvc, PaymentDetails.expiryMonth, PaymentDetails.expiryYear);
+    await placeOrderPage.clickPayAndConfirmOrderButton();
+    await placeOrderPage.verifyOrderPlacedSuccessfully();
+    await page.screenshot({path: testInfo.outputPath("OrderPlaced.png"), fullPage: true});
+    await placeOrderPage.clickDownloadInvoiceButton();
+    await placeOrderPage.clickContinueButtonFunctionality();
+
 })
 
 })
