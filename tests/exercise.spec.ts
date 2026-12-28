@@ -11,6 +11,8 @@ import RemoveProduct from "../pages/removeproduct";
 import CheckoutPage from "../pages/checkout";
 import PaymentDetails from "../testdata/paymentdetails.json"
 import PlaceOrderPage from "../pages/placeorder";
+import ProductVerificationPage from "../pages/productverification";
+import SubmitReview from "../pages/submitreview";
 
 let homePage: HomePage;
 let userLogin: UserLogin;
@@ -22,6 +24,8 @@ let verifyProducts: VerifyProducts;
 let removeProduct: RemoveProduct;
 let checkoutPage: CheckoutPage;
 let placeOrderPage: PlaceOrderPage;
+let productVerificationPage: ProductVerificationPage;
+let submitReview: SubmitReview;
 
 test.describe('Automation Exercise', ()=>{
     
@@ -37,6 +41,8 @@ test.beforeEach(async({page})=>{
     removeProduct = new RemoveProduct(page);
     checkoutPage = new CheckoutPage(page);
     placeOrderPage = new PlaceOrderPage(page);
+    productVerificationPage = new ProductVerificationPage(page);
+    submitReview = new SubmitReview(page);
 
     await page.goto('/');    
 })
@@ -130,5 +136,20 @@ test("AE-008: Checkout", async({page}, testInfo)=>{
     await placeOrderPage.clickContinueButtonFunctionality();
 
 })
+
+test("AE-010: Product Verification", async({page}, testInfo)=>{
+    await login.loginFunctionality(UserCredentials[0].email, UserCredentials[0].password);
+    await addProductOne.clickProducts();
+    await addProductOne.clickProductCategoryMen();
+    await addProductOne.clickProductSubCategoryTshirts();
+    await verifyProducts.viewProductFunctionality();
+    await productVerificationPage.verifyProductDetails();
+    await page.screenshot({path: testInfo.outputPath("ProductDetails.png"), fullPage: true});
+
+    await submitReview.submitReviewFunctionality("Sarah", "sarah@example.com", "Great product!");
+    await page.screenshot({path: testInfo.outputPath("SubmitReview.png"), fullPage: true});
+
+})
+
 
 })
